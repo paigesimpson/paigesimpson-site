@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paige Simpson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"GS Triomf";src:url(fonts/GSTriomf.woff2) format("woff2");font-display:swap}
+/* VOICE: a party you'd want to be at, glamorous and joyful, never corporate
+   IDEA: the lights go down, the mirrorball turns, you dive into one mirror tile and the night begins
+   PICTURE: a real 3D mirrorball on a thread; candid film photos of Paige in a photo-booth strip
+   COLOUR and TYPE: mood board turned up, warmed by golden-hour film; GS Triomf with added tracking, Instrument Sans, Caveat for captions
+   LAYOUT: sticky full-screen opening scene, then sections; a small mirrorball stays top right as the menu */
+:root{--track:.05em;--track-sm:.085em;color-scheme:dark;--bg:#2A0610;--bg2:#4A0A1C;--ink:#FFF3D6;--a1:#FF5FA8;--a2:#B7B9FF;--a3:#FFC46B;--spot:#FFF3D6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Instrument Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+/* Triomf tracking: smaller sizes get more room so they read faster */
+.about h2,.ph h2,.xh h2,.ct h2{letter-spacing:var(--track)}
+.name,.card h3,.xa b,.pd h3,.bar strong,.crest>div>span{letter-spacing:var(--track-sm)}
+.card h3,.xa b{line-height:1.14}
+a{color:inherit}
+.grain{position:fixed;inset:-50%;z-index:40;pointer-events:none;opacity:.13;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(4) infinite}
+@keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-4%)}75%{transform:translate(-1%,3%)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<style>
+.dive{position:relative;height:260vh}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;
+  background:radial-gradient(120% 80% at 50% 22%,var(--bg2) 0%,var(--bg) 62%)}
+.beam{position:absolute;left:-10%;top:-20%;width:70%;height:90%;pointer-events:none;
+  background:linear-gradient(155deg,rgba(255,196,107,.22) 0%,transparent 55%);
+  clip-path:polygon(0 0,22% 0,78% 100%,58% 100%);filter:blur(18px)}
+#gl{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.id{position:absolute;left:0;right:0;top:55svh;text-align:center;padding:0 16px;pointer-events:none}
+.mono{font-family:'GS Triomf',Georgia,serif;font-weight:400;font-size:clamp(88px,15vh,164px);line-height:.8;display:flex;justify-content:center}
+.mono span:first-child{transform:none}
+.mono span:last-child{color:var(--a1);transform:translateX(-.02em)}
+.name{font-family:'GS Triomf',Georgia,serif;font-size:clamp(24px,3.4vh,34px);margin-top:14px;line-height:1.05}
+.role{margin-top:4px;opacity:.85}
+.jump{margin-top:16px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;pointer-events:auto}
+.jump a{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,243,214,.4);background:rgba(42,6,16,.55);text-decoration:none;font-weight:600;font-size:13px;transition:background .2s,border-color .2s}
+.jump a:hover{background:var(--a1);border-color:var(--a1);color:#2A0610}
+.cue{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;
+  text-decoration:none;font-size:14px;opacity:.8;padding:10px 16px;min-height:44px}
+.cue svg{animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+.tile{position:absolute;inset:0;opacity:0;pointer-events:none;
+  background:linear-gradient(135deg,#d9d4e6 0%,#fff3d6 22%,#ffb3d4 48%,#B7B9FF 70%,var(--bg) 100%)}
+.flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:50}
+.flash.on{animation:flash .45s ease-out}
+.veil{position:fixed;inset:0;z-index:35;pointer-events:none;opacity:0;background:linear-gradient(135deg,#d9d4e6 0%,#fff3d6 22%,#ffb3d4 48%,#B7B9FF 70%,#2A0610 100%)}
+.veil.out{animation:veil .9s ease-out forwards}
+@keyframes veil{0%{opacity:1}100%{opacity:0}}
+@keyframes flash{0%{opacity:.85}100%{opacity:0}}
+#spots{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30;mix-blend-mode:screen}
+:focus-visible{outline:2px solid var(--a3);outline-offset:3px}
+</style>
+<div class="dive" id="dive">
+  <section class="stage" aria-label="Introduction">
+    <div class="beam" aria-hidden="true"></div>
+    <canvas id="gl" role="img" aria-label="A mirrorball hanging on a thread, turning slowly and scattering light. Click it for a flash and a spin." tabindex="0"></canvas>
+    <div class="id" id="id">
+      <h1 class="mono" aria-label="PS"><span aria-hidden="true">P</span><span aria-hidden="true">S</span></h1>
+      <p class="name">Paige Simpson</p>
+      <p class="role">AI-forward product marketer</p>
+      <nav class="jump" aria-label="Jump to a section">
+        <a href="#about" data-go>About me</a>
+        <a href="#projects" data-go>AI projects</a>
+        <a href="#experience" data-go>Experience</a>
+      </nav>
+    </div>
+    <a class="cue" id="cue" href="#about">
+      Scroll to step inside
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </a>
+    <div class="tile" id="tile" aria-hidden="true"></div>
+  </section>
+</div>
+
+<style>
+.mini{position:fixed;top:0;right:clamp(16px,4vw,40px);z-index:45;display:flex;flex-direction:column;align-items:center;
+  transform:translateY(-140%);transition:transform .5s cubic-bezier(.2,.9,.3,1.3)}
+.mini.show{transform:none}
+.pend{display:flex;flex-direction:column;align-items:center;transform-origin:50% 0}
+.mini.show .pend{animation:swing 2s cubic-bezier(.3,.6,.4,1) .35s}
+@keyframes swing{0%{transform:rotate(0)}18%{transform:rotate(16deg)}40%{transform:rotate(-11deg)}62%{transform:rotate(6deg)}82%{transform:rotate(-2deg)}100%{transform:rotate(0)}}
+.lbl{position:absolute;right:calc(100% + 10px);top:50%;transform:translateY(-50%);font-size:13px;font-weight:600;color:var(--ink);background:rgba(42,6,16,.7);border:1px solid rgba(255,243,214,.3);border-radius:999px;padding:4px 10px;white-space:nowrap;transition:border-color .2s,color .2s}
+.mini button:hover canvas,.mini button:focus-visible canvas{box-shadow:0 0 0 2px var(--a1),0 0 26px 6px rgba(255,95,168,.75)}
+.mini button:hover .lbl,.mini button:focus-visible .lbl{border-color:var(--a1);color:var(--a1)}
+.mini canvas{transition:box-shadow .25s}
+.mini i{width:1.5px;height:22px;background:var(--ink);opacity:.8}
+.mini button{width:64px;height:64px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;position:relative}
+.mini canvas{width:64px;height:64px;display:block;border-radius:50%}
+.menu{position:fixed;top:112px;right:clamp(16px,4vw,40px);z-index:45;display:none;flex-direction:column;
+  background:color-mix(in srgb,var(--bg) 88%,black);border:1px solid rgba(255,243,214,.25);border-radius:18px;padding:8px;min-width:210px}
+.menu.open{display:flex}
+.menu a{text-decoration:none;padding:12px 16px;border-radius:12px;min-height:44px;font-family:'GS Triomf',Georgia,serif;font-size:20px}
+.menu a:hover{background:rgba(255,243,214,.08)}
+@media(max-width:600px){.mini button,.mini canvas{width:48px;height:48px}.mini i{height:12px}.menu{top:92px}.lbl{right:50%;top:calc(100% + 6px);transform:translateX(50%);padding:2px 8px;font-size:13px}}
+</style>
+<nav class="mini" id="mini" aria-label="Site">
+  <div class="pend">
+  <i aria-hidden="true"></i>
+  <button id="miniBtn" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><canvas id="miniGl" width="128" height="128"></canvas><span class="lbl" aria-hidden="true">Menu</span></button>
+  </div>
+</nav>
+<div class="menu" id="menu">
+  <a href="#about">About</a>
+  <a href="#projects">AI projects</a>
+  <a href="#experience">Experience</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<style>
+.band{padding:clamp(72px,10vw,140px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+#about{background:var(--bg)}
+.about{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(40px,6vw,96px);align-items:center}
+.about h2{font-family:'GS Triomf',Georgia,serif;font-weight:400;font-size:clamp(44px,6vw,76px);line-height:1}
+.about h2 em{color:var(--a1);font-style:normal}
+.about .lede{font-size:clamp(19px,1.7vw,22px);margin-top:28px;max-width:34em}
+.about .more{margin-top:18px;max-width:36em;opacity:.85}
+.motto{margin-top:36px;font-family:'Caveat',cursive;font-size:34px;color:var(--a3);transform:rotate(-2deg);display:inline-block}
+.facts{margin-top:22px;font-size:15px;font-weight:600;color:var(--a2)}
+.draft{margin-top:28px;font-size:13px;opacity:.6}
+.strip{justify-self:center;width:min(260px,100%);background:#f4f1ea;padding:12px 12px 2px;border-radius:2px;
+  transform:rotate(3deg);box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+.strip figure{margin:0 0 10px;overflow:hidden}
+.strip img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 30%;filter:grayscale(1) contrast(1.25) brightness(1.04)}
+@media(max-width:820px){.about{grid-template-columns:minmax(0,1fr)}.strip{transform:rotate(2deg)}}
+</style>
+<section class="band" id="about" data-spot="#FF5FA8" aria-labelledby="aboutTitle">
+  <div class="wrap about">
+    <div>
+      <h2 id="aboutTitle">Hi, I&#8217;m <em>Paige.</em></h2>
+      <p class="lede">I&#8217;ve spent my career between a product and the people who use it. I worked with Fortune 500 clients for five years at Awardco, interned in marketing at a venture capital firm, and have run more events than I can count. Now I&#8217;m finishing my MBA at BYU Marriott and building with AI along the way.</p>
+      <p class="facts">5 years at Awardco &#183; BYU Marriott MBA &#8217;27 &#183; President, MBA Marketing Association</p>
+      <p class="motto">Have fun. Work hard. Be nice.</p>
+    </div>
+    <div class="strip">
+      <figure><img src="img/beach.jpg" alt="Paige laughing on a beach at golden hour, hair blowing in the wind"></figure>
+      <figure><img style="transform:scale(1.7);transform-origin:50% 52%" src="img/diner.jpg" alt="Paige smiling in a New York diner booth under neon signs"></figure>
+      <figure><img style="transform:scale(1.5);transform-origin:52% 62%" src="img/karaoke.jpg" alt="Paige laughing and singing karaoke with a microphone"></figure>
+    </div>
+  </div>
+</section>
+
+<style>
+.stub{border-top:1px solid rgba(255,243,214,.18)}
+.stub h2{font-family:'GS Triomf',Georgia,serif;font-weight:400;font-size:clamp(40px,5vw,64px);line-height:1}
+.stub p{margin-top:16px;max-width:40em;opacity:.75}
+</style>
+<style>
+#projects{background:#350714}
+.ph{max-width:1180px;margin:0 auto 40px}
+.ph h2{font-family:'GS Triomf',Georgia,serif;font-weight:400;font-size:clamp(44px,6vw,76px);line-height:1}
+.ph p{margin-top:14px;max-width:38em;opacity:.85}
+.grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;background:#1a0308;border-radius:20px;overflow:hidden;position:relative;
+  box-shadow:0 0 0 1px rgba(255,243,214,.1);transition:transform .25s,box-shadow .25s}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s,transform .6s;transform:translateX(-30%);
+  background:linear-gradient(115deg,transparent 30%,rgba(255,243,214,.16) 45%,rgba(255,179,212,.12) 52%,transparent 66%)}
+.card:hover,.card:focus-visible{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(255,95,168,.6),0 24px 60px -24px rgba(255,95,168,.45)}
+.card:hover::after,.card:focus-visible::after{opacity:1;transform:translateX(30%)}
+.card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.card .tx{padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-family:'GS Triomf',Georgia,serif;font-weight:400;font-size:clamp(24px,2.3vw,30px);line-height:1.08;text-wrap:balance}
+.card p{font-size:16px;opacity:.86}
+.card .more{margin-top:auto;padding-top:6px;font-size:14px;font-weight:600;color:var(--a1)}
+.also{max-width:1180px;margin:32px auto 0;opacity:.85}
+.also b{color:var(--a3);font-weight:600}
+.viz{background:#1a0308;border-radius:22px;padding:clamp(22px,3vw,36px);box-shadow:0 0 0 1px rgba(255,243,214,.1),0 30px 80px -30px rgba(255,95,168,.35);font-size:14px}
+.viz .cap{font-size:13px;opacity:.6;margin-top:16px}
+.flow{display:flex;flex-direction:column;gap:10px}
+.flow .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.node{background:#2c0812;border:1px solid rgba(255,243,214,.22);border-radius:12px;padding:10px 14px;line-height:1.3}
+.node b{display:block;font-size:12px;font-weight:600;color:var(--a2)}
+.node.ai{border-color:var(--a1);box-shadow:0 0 18px -4px var(--a1)}
+.arr{opacity:.6}
+.branch{margin-left:clamp(0px,4vw,48px);display:grid;gap:8px}
+.mail{background:#FFF3D6;color:#2A0610;border-radius:12px;padding:14px 16px;margin-top:6px;line-height:1.45}
+.mail mark{background:#FFD1E6;color:#2A0610;padding:0 3px;border-radius:3px}
+.bars{display:grid;gap:18px}
+.bar span{display:flex;justify-content:space-between;margin-bottom:6px}
+.bar i{display:block;height:26px;border-radius:6px;background:rgba(255,243,214,.25)}
+.bar.after i{background:linear-gradient(90deg,var(--a1),var(--a3))}
+.bar strong{font-family:'Bodoni Moda',serif;font-size:26px;font-weight:400}
+.cats{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.cats em{font-style:normal;font-size:12px;border:1px solid rgba(255,243,214,.25);border-radius:999px;padding:4px 10px}
+.apps{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px}
+.week{background:#FFF3D6;color:#2A0610;border-radius:12px;padding:12px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;font-size:11px}
+.week b{font-weight:600;text-align:center;padding-bottom:4px}
+.week u{text-decoration:none;border-radius:4px;padding:3px 4px;line-height:1.2}
+.p1{background:#FBD3E4}.p2{background:#D6E3F7}.p3{background:#E3E5C2}
+.crest{background:#FFF3D6;color:#50050C;border-radius:12px;display:grid;place-items:center;padding:12px;text-align:center}
+.crest div{width:100%;aspect-ratio:3/4;max-width:140px;border:2px solid #50050C;border-radius:50%;display:grid;place-content:center;gap:6px}
+.crest div span{font-family:'Bodoni Moda',serif;font-size:22px}
+.seals{display:flex;gap:5px;justify-content:center}
+.seals i{width:14px;height:14px;border-radius:50%;border:1.5px solid #A00721}
+.seals i.on{background:#A00721}
+.brain{display:grid;gap:10px}
+.srcs{display:flex;flex-wrap:wrap;gap:8px}
+.tl{display:grid;gap:10px}
+.tl div{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;align-items:start}
+.tl span{font-size:12px;color:var(--a2);font-weight:600;padding-top:2px}
+.sw{display:flex;gap:6px;margin-top:4px}
+.sw i{width:26px;height:26px;border-radius:6px}
+.flow .row,.brain .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+dialog.pd{width:min(1000px,calc(100vw - 32px));max-height:calc(100svh - 48px);padding:0;border:0;border-radius:22px;background:#1a0308;color:var(--ink);box-shadow:0 0 0 1px rgba(255,243,214,.15),0 40px 120px rgba(0,0,0,.6)}
+dialog.pd::backdrop{background:rgba(10,2,4,.75);backdrop-filter:blur(4px)}
+.pd .in{padding:clamp(24px,4vw,44px);display:grid;gap:22px}
+.pd .top{display:flex;justify-content:space-between;gap:16px;align-items:start}
+.pd h3{font-family:'GS Triomf',Georgia,serif;font-weight:400;font-size:clamp(28px,3.4vw,42px);line-height:1.08}
+.pd .x{all:unset;cursor:pointer;flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,243,214,.3);font-size:20px}
+.pd .x:hover,.pd .x:focus-visible{border-color:var(--a1);color:var(--a1)}
+.pd .lead{font-size:18px}
+.pd .why{color:var(--a3)}
+.pd .why b{font-weight:600}
+.pd .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.pd .tech h4{margin:0 0 8px;font-size:13px;font-weight:600;color:var(--a2)}
+.pd .tech p{margin-bottom:12px;opacity:.88;font-size:16px}
+.pd .viz{background:#26050c}
+.car{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.car figure{margin:0;flex:0 0 min(260px,72%);scroll-snap-align:start}
+.car img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px}
+.car figcaption{font-size:13px;margin-top:8px;opacity:.8}
+.carnav{display:flex;gap:8px;margin-top:10px}
+.carnav button{all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,243,214,.3)}
+.carnav button:hover,.carnav button:focus-visible{border-color:var(--a1);color:var(--a1)}
+@media(max-width:760px){.grid,.pd .two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="projects" data-spot="#B7B9FF" aria-labelledby="projTitle">
+  <div class="ph">
+    <h2 id="projTitle">What I&#8217;ve built with AI</h2>
+    <p>Four projects from the past few months. Open any card to see how I built it.</p>
+  </div>
+  <div class="grid">
+    <button class="card" type="button" data-open="pd0" aria-haspopup="dialog">
+      <img src="img/p-n8n.jpg" alt="Diagram of the RSVP workflow" loading="lazy">
+      <span class="tx"><h3>AI-personalized event RSVPs with n8n and Claude</h3><p>Automated guest confirmations that include a personal welcome written around each attendee&#8217;s goals.</p><span class="more">See how I built it &#8594;</span></span>
+    </button>
+    <button class="card" type="button" data-open="pd1" aria-haspopup="dialog">
+      <img src="img/p-qwen.jpg" alt="Chart of accuracy before and after training" loading="lazy">
+      <span class="tx"><h3>Fine-tuning Qwen3 for customer support routing</h3><p>Trained an open-source model to sort banking support requests, raising accuracy from 30% to 86%.</p><span class="more">See how I built it &#8594;</span></span>
+    </button>
+    <button class="card" type="button" data-open="pd2" aria-haspopup="dialog">
+      <img src="img/ad-5-ad.jpg" alt="The final ad from the campaign" loading="lazy">
+      <span class="tx"><h3>An AI ad campaign from a single product photo</h3><p>Produced a studio mockup, a lifestyle scene, and a final ad using AI image tools.</p><span class="more">See how I built it &#8594;</span></span>
+    </button>
+    <button class="card" type="button" data-open="pd3" aria-haspopup="dialog">
+      <img src="img/p-site.jpg" alt="The opening scene of this website" loading="lazy">
+      <span class="tx"><h3>This website, built with Claude and Three.js</h3><p>Designed and built a custom portfolio with a real-time 3D mirrorball, from mood board to launch.</p><span class="more">See how I built it &#8594;</span></span>
+    </button>
+  </div>
+  <p class="also"><b>Also built:</b> a daily planner app shipped from a written product spec, a quarterly goals tracker, and a second brain that connects my notes in Google Drive to Claude.</p>
+</section>
+<dialog class="pd" id="pd0" aria-labelledby="pd0t">
+  <div class="in">
+    <div class="top"><h3 id="pd0t">AI-personalized event RSVPs with n8n and Claude</h3><button class="x" type="button" data-close aria-label="Close">&#215;</button></div>
+    <p class="lead">Automated guest confirmations that include a personal welcome written around each attendee&#8217;s goals.</p>
+    <p class="why"><b>Why it matters:</b> personal follow-up used to mean choosing between scale and care. This does both.</p>
+    <div class="two">
+      <div class="tech"><h4>The build</h4><p>A Google Form feeds a Google Sheet, which triggers the workflow in n8n. A conditional step checks whether the guest shared a goal. If they did, Claude writes the welcome, with a fallback for vague answers. If not, the guest gets a standard confirmation. Gmail sends both, including attendee type, shirt size, and dietary needs.</p><h4>Where it runs</h4><p>I built it on n8n Cloud, then moved it to a self-hosted n8n instance in Docker on my own computer. In testing, 3 of 4 guests received a personalized welcome and 1 received the standard version, exactly as designed.</p></div>
+      <div class="viz" aria-label="Diagram of the RSVP workflow">
+      <div class="flow">
+        <div class="row"><div class="node"><b>Trigger</b>Google Form RSVP</div><span class="arr" aria-hidden="true">&#8594;</span><div class="node"><b>Check</b>Did they share a goal?</div></div>
+        <div class="branch">
+          <div class="row"><span class="arr" aria-hidden="true">Yes &#8594;</span><div class="node ai"><b>Claude</b>Writes a personal welcome</div><span class="arr" aria-hidden="true">&#8594;</span><div class="node"><b>Gmail</b>Personal email</div></div>
+          <div class="row"><span class="arr" aria-hidden="true">No &#8594;</span><div class="node"><b>Gmail</b>Standard email</div></div>
+        </div>
+        <div class="mail">&#8230;you&#8217;re confirmed. <mark>We love that you&#8217;re coming to learn how brands are using AI in their campaigns, and we&#8217;ve flagged the sessions built for exactly that.</mark></div>
+      </div>
+      <p class="cap">Sample message for illustration.</p>
+    </di
+      </div>
+  </div>
+</dialog>
+<dialog class="pd" id="pd1" aria-labelledby="pd1t">
+  <div class="in">
+    <div class="top"><h3 id="pd1t">Fine-tuning Qwen3 for customer support routing</h3><button class="x" type="button" data-close aria-label="Close">&#215;</button></div>
+    <p class="lead">Trained an open-source model to sort banking support requests, raising accuracy from 30% to 86%.</p>
+    <p class="why"><b>Why it matters:</b> customers reach the right answer faster, and the model costs almost nothing to run.</p>
+    <div class="two">
+      <div class="tech"><h4>The build</h4><p>I fine-tuned Qwen3-0.6B on 1,554 labeled messages from the Banking77 dataset, narrowed to 10 card and cash categories. Training ran in Google Colab with Unsloth (QLoRA, 3 epochs). I exported the model and ran it locally in LM Studio.</p><h4>What I learned</h4><p>Most remaining errors were between near-identical categories, such as &#8220;card arrival&#8221; and &#8220;card delivery estimate.&#8221; The same approach could route support tickets, score sales leads, or tag survey responses.</p></div>
+      <div class="viz" aria-label="Accuracy before and after training">
+      <div class="bars">
+        <div class="bar"><span>Base model <strong>30.4%</strong></span><i style="width:30.4%"></i></div>
+        <div class="bar after"><span>After my training <strong>86.3%</strong></span><i style="width:86.3%"></i></div>
+      </div>
+      <div class="cats" aria-label="Example categories"><em>card arrival</em><em>declined card payment</em><em>pending card payment</em><em>card delivery estimate</em><em>+ 6 more</em></div>
+      <p class="cap">Accuracy on 388 test messages the model never saw.</p>
+    </di
+      </div>
+  </div>
+</dialog>
+<dialog class="pd" id="pd2" aria-labelledby="pd2t">
+  <div class="in">
+    <div class="top"><h3 id="pd2t">An AI ad campaign from a single product photo</h3><button class="x" type="button" data-close aria-label="Close">&#215;</button></div>
+    <p class="lead">Produced a studio mockup, a lifestyle scene, and a final ad using AI image tools.</p>
+    <p class="why"><b>Why it matters:</b> when one photo can become a full set of creative in an afternoon, testing new ad concepts gets fast and cheap.</p>
+    <div class="viz">
+          <div class="car" id="car" tabindex="0" aria-label="Ad campaign steps, scroll sideways"><figure><img src="img/ad-1-original.jpg" alt="Original product photo of cream and orange running shoes" loading="lazy"><figcaption>1. Original photo</figcaption></figure><figure><img src="img/ad-2-studio.jpg" alt="AI studio mockup of the shoes on a stone pedestal" loading="lazy"><figcaption>2. Studio mockup</figcaption></figure><figure><img src="img/ad-3-person.jpg" alt="Original photo of a man crouching on a street" loading="lazy"><figcaption>3. Original person</figcaption></figure><figure><img src="img/ad-4-scene.jpg" alt="AI blended scene of the man wearing the shoes" loading="lazy"><figcaption>4. Blended scene</figcaption></figure><figure><img src="img/ad-5-ad.jpg" alt="Final ad with light trails and a brand line" loading="lazy"><figcaption>5. Final ad</figcaption></figure></div>
+          <div class="carnav"><button type="button" data-dir="-1" aria-label="Previous step">&#8592;</button><button type="button" data-dir="1" aria-label="Next step">&#8594;</button></div>
+          <p class="cap">Spec concept for a class assignment. Not affiliated with ASICS.</p>
+        </div>
+      <div class="tech"><h4>The process</h4><p>Each step built on the last: the original product photo, a studio mockup with set design and lighting, an original photo of a person, a blended scene of that person wearing the shoes, and a final ad with the brand line.</p><h4>What I learned</h4><p>AI is remarkable at light, texture, and composition. The real skill is the direction: knowing what each step should look like and refining until it gets there.</p></div>
+  </div>
+</dialog>
+<dialog class="pd" id="pd3" aria-labelledby="pd3t">
+  <div class="in">
+    <div class="top"><h3 id="pd3t">This website, built with Claude and Three.js</h3><button class="x" type="button" data-close aria-label="Close">&#215;</button></div>
+    <p class="lead">Designed and built a custom portfolio with a real-time 3D mirrorball, from mood board to launch.</p>
+    <p class="why"><b>Why it matters:</b> turning a fuzzy vision into a finished product is the core of product marketing.</p>
+    <div class="two">
+      <div class="tech"><h4>The build</h4><p>The mirrorball is 2,885 individual mirror tiles rendered live with Three.js and WebGL, lit by a painted environment so the reflections look real. The light spots, the dive, and the camera flash are all code, and the site respects reduced-motion settings.</p><h4>The process</h4><p>The first draft followed an AI-written spec and looked generic, so I cut it back to one idea and rebuilt from my own mood board and photos. The site is hosted on GitHub Pages at my own domain.</p></div>
+      <div class="viz" aria-label="How this site evolved">
+      <div class="tl">
+        <div><span>Mood board</span><p>Vintage stationery palette, editorial serif<span class="sw" aria-hidden="true"><i style="background:#FCF4D2"></i><i style="background:#50050C"></i><i style="background:#A00721"></i><i style="background:#EDB2D4"></i><i style="background:#CEE6EF"></i></span></p></div>
+        <div><span>Draft 1</span><p>A clean wireframe. Rejected: it looked like every other AI-built site.</p></div>
+        <div><span>Draft 2</span><p>One idea instead of seven: a real 3D mirrorball, and a palette turned all the way up.<span class="sw" aria-hidden="true"><i style="background:#2A0610"></i><i style="background:#FF5FA8"></i><i style="background:#B7B9FF"></i><i style="background:#FFC46B"></i><i style="background:#FFF3D6"></i></span></p></div>
+        <div><span>Draft 3</span><p>A dive into one mirror tile, candid film photos, and a menu that follows you down the page.</p></div>
+      </div>
+      <p class="cap">Every draft was a conversation: I set the direction, Claude built it, I pushed back.</p>
+    </div>
+      </div>
+  </div>
+</dialog>
+
+
+<style>
+#experience{background:var(--bg)}
+.xh{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:20px;align-items:end;justify-content:space-between}
+.xh h2{font-family:'GS Triomf',Georgia,serif;font-weight:400;font-size:clamp(44px,6vw,76px);line-height:1}
+.dl{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,243,214,.35);text-decoration:none;font-weight:600;font-size:15px}
+.btn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:hover{border-color:var(--a1)}
+.ev{max-width:1180px;margin:48px auto 0;background:#1a0308;border-radius:22px;padding:clamp(22px,3vw,36px);box-shadow:0 0 0 1px rgba(255,243,214,.1),0 30px 80px -30px rgba(255,196,107,.3)}
+.ev h3{font-size:14px;font-weight:600;color:var(--a3);margin-bottom:18px}
+.evg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.evg strong{display:block;font-family:'GS Triomf',Georgia,serif;font-weight:400;font-size:clamp(36px,4vw,52px);line-height:1;color:var(--ink)}
+.evg p{font-size:15px;opacity:.85;margin-top:8px}
+.jobs{max-width:1180px;margin:56px auto 0}
+.job{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:clamp(20px,4vw,56px);padding:36px 0;border-top:1px solid rgba(255,243,214,.16)}
+.job .when{font-size:14px;color:var(--a2);font-weight:600}
+.job h3{font-family:'GS Triomf',Georgia,serif;font-weight:400;font-size:clamp(26px,2.6vw,34px);line-height:1.08;margin-top:6px}
+.job .co{font-size:15px;opacity:.7;margin-top:6px}
+.role{font-weight:600;margin:0 0 8px}
+.role+ul{margin:0 0 18px}
+.job ul{padding-left:18px;margin:0}
+.job li{margin-bottom:8px}
+.job li::marker{color:var(--a1)}
+.job details summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:var(--a1)}
+.job details[open] summary{margin-bottom:10px}
+.skills{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-top:36px;border-top:1px solid rgba(255,243,214,.16)}
+.skills h4{margin:0 0 8px;font-size:14px;font-weight:600;color:var(--a3)}
+.skills p{font-size:15px;opacity:.88}
+.xlist{max-width:1180px;margin:40px auto 48px;border-bottom:1px solid rgba(255,243,214,.16)}
+.xr{border-top:1px solid rgba(255,243,214,.16);position:relative}
+.xr summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) auto 28px;gap:24px;align-items:center;padding:26px 0;min-height:44px;position:relative;overflow:hidden}
+.xr summary::-webkit-details-marker{display:none}
+.xr summary::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transform:translateX(-30%);transition:opacity .35s,transform .6s;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,243,214,.08) 45%,rgba(255,179,212,.07) 52%,transparent 66%)}
+.xr summary:hover::after,.xr summary:focus-visible::after{opacity:1;transform:translateX(30%)}
+.xa b{display:block;font-family:'GS Triomf',Georgia,serif;font-weight:400;font-size:clamp(24px,2.4vw,30px)}
+.xa span{display:block;margin-top:6px;font-size:14px;opacity:.75}
+.xl{font-size:16px;opacity:.9}
+.xy{font-size:14px;color:var(--a2);font-weight:600;white-space:nowrap}
+.xp{width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,243,214,.35);position:relative}
+.xp::before,.xp::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.5px;background:var(--ink);transform:translate(-50%,-50%)}
+.xp::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .25s}
+.xr[open] .xp::after{transform:translate(-50%,-50%) rotate(0)}
+.xr summary:hover .xp{border-color:var(--a1)}
+.xd{padding:0 0 28px;max-width:52em;margin-left:auto;margin-right:52px}
+.xd .role{font-weight:600;margin:0 0 8px}
+.xd ul{padding-left:18px;margin:0 0 16px}
+.xd li{margin-bottom:8px}
+.xd li::marker{color:var(--a1)}
+@media(max-width:820px){.xr summary{grid-template-columns:minmax(0,1fr) 28px;gap:10px 16px}.xl{grid-column:1/-1;order:3}.xy{order:2;grid-column:1}.xp{grid-row:1;grid-column:2}.xd{margin-right:0}}
+@media(max-width:820px){.skills{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="experience" data-spot="#FFC46B" aria-labelledby="expTitle">
+  <div class="xh">
+    <h2 id="expTitle">Experience</h2>
+    <div class="dl">
+      <a class="btn solid" href="files/Paige-Simpson-Resume-Product-Marketing.pdf" target="_blank" rel="noopener">Product marketing resume (PDF)</a>
+      <a class="btn" href="files/Paige-Simpson-Resume-Event-Marketing.pdf" target="_blank" rel="noopener">Event marketing resume (PDF)</a>
+    </div>
+  </div>
+  <div class="xlist">
+    <details class="xr">
+      <summary><span class="xa"><b>Sorenson Capital</b><span>MBA Marketing Intern</span></span><span class="xl">Led the annual investor meeting and paid social strategy for a $1.6B venture capital firm.</span><span class="xy">2026</span><span class="xp" aria-hidden="true"></span></summary>
+      <div class="xd"><p class="role">MBA Marketing Intern</p>
+        <ul>
+          <li>Built the business case to reinstate LinkedIn paid spend, surfacing 6 campaigns that beat industry click-through benchmarks by 2&#8211;3x with up to 56x organic reach, and secured partner buy-in</li>
+          <li>Owned end-to-end execution of a 2-day annual meeting for 50 limited partners, managing vendors and a $1.2M budget, and lifted attendance from 50% to 70% of registrants with a redesigned pre-event communication plan</li>
+        </ul>
+        <ul>
+          <li>Planned a firm-wide offsite for 50 people within a $65K budget, managing hotel, travel, catering, activities, and branded swag</li>
+          <li>Led vendor sourcing and negotiations across 4 events and a firm-wide website redesign, evaluating 20+ vendors</li>
+          <li>Built a self-serve dashboard tracking paid vs. organic ROI and a centralized Asana system replacing siloed spreadsheets across content, events, partner, and website work</li>
+        </ul></div>
+    </details>
+    <details class="xr">
+      <summary><span class="xa"><b>Awardco</b><span>Enterprise Technical Account Manager</span></span><span class="xl">Grew a $3.7M Fortune 500 portfolio by 25% with 100% client retention, after roles in client success and team leadership.</span><span class="xy">2020 &#8211; 2025</span><span class="xp" aria-hidden="true"></span></summary>
+      <div class="xd"><p class="role">Enterprise Technical Account Manager</p>
+        <ul>
+          <li>Grew a $3.7M Fortune 500 portfolio (AT&amp;T, Hertz, JPMC, ExxonMobil) 25% with 100% gross retention by turning usage data into executive business reviews</li>
+          <li>Positioned new capabilities to executive buyers, tailoring value messaging to secure $1.5M in multi-year upsell contract value</li>
+        </ul>
+        <p class="role">Team Lead</p>
+        <ul><li>Led 5 Client Success Managers owning $4M+ in annual renewals, coaching on renewal strategy, escalations, and executive communication</li></ul>
+        <p class="role">Mid-Market Client Success Manager</p>
+        <ul><li>Delivered 96% net revenue retention and 93.3% gross and logo retention across 175 accounts by spotting at-risk customers early</li></ul>
+        <ul>
+          <li>Served as voice of the customer for 9 enterprise accounts, turning feedback into product requirements and partnering with engineering on releases that solved clients&#8217; top pain points</li>
+          <li>Planned programming and content for Awardco&#8217;s Recognition Summit for about 50 enterprise clients</li>
+          <li>Served as the escalation point for the team&#8217;s most complex accounts, partnering with product and support to protect renewals</li>
+          <li>Represented Awardco at enterprise events and on-site visits with clients including Okta, JPMC, Paramount, and J.B. Hunt</li>
+        </ul></div>
+    </details>
+    <details class="xr">
+      <summary><span class="xa"><b>BYU Marriott School of Business</b><span>MBA, Marketing</span></span><span class="xl">President of the MBA Marketing Association and the Faith and Belief at Work Case Competition.</span><span class="xy">2027</span><span class="xp" aria-hidden="true"></span></summary>
+      <div class="xd"><ul>
+          <li>President, Faith and Belief at Work MBA Case Competition: directed a 21-person team to run a 4-day competition for 16 top MBA programs and 17 Fortune 500 sponsors on an $85K budget</li>
+          <li>President, MBA Marketing Association: leads programming for 50+ members, planned a 3-day industry trip for 50 students, faculty, and recruiters on a $16K budget, and is hosting the 2027 Marketing Futures Summit</li>
+          <li>Awarded the William Swinyard Excellence in Marketing Scholarship</li>
+        </ul></div>
+    </details>
+    <details class="xr">
+      <summary><span class="xa"><b>Earlier experience</b><span>Events and PR</span></span><span class="xl">Event and PR roles spanning Utah Fashion Week, regional influencer conferences, and 100+ corporate events.</span><span class="xy">2014 &#8211; 2020</span><span class="xp" aria-hidden="true"></span></summary>
+      <div class="xd"><ul>
+          <li>Strategy and Social Media Intern, Boncom: hosted 3 regional social media conferences for 250+ influencers</li>
+          <li>VP of Events, PRSSA, and Director, Wolverine PR Firm</li>
+        </ul>
+        <ul>
+          <li>Event Manager, This Is The Place Heritage Park: hosted 100+ corporate events and weddings</li>
+          <li>Event Management Intern, Rachael Ellen Events: ran day-of execution for 50+ events, including Utah Fashion Week</li>
+          <li>Volunteer Training Leader, Washington D.C.: organized annual events hosting 200+ ambassadors and diplomats</li>
+        </ul></div>
+    </details>
+  </div>
+  <div class="skills">
+    <div><h4>Marketing</h4><p>Positioning and messaging, competitive analysis, customer research, go-to-market and launch planning, event strategy, vendor and budget management, sponsor relations</p></div>
+    <div><h4>AI and tools</h4><p>LLM fine-tuning (Qwen, LM Studio), n8n workflow automation, prompt engineering, AI agents, Salesforce, LinkedIn Campaign Manager, Google Analytics, Asana, Canva, Excel</p></div>
+    <div><h4>Off the clock</h4><p>Assistant coach for Lone Peak High School girls&#8217; lacrosse, 2023 state champions. Pop-culture enthusiast, 90&#8217;s rom-com devotee, lover of golden retrievers and road biking.</p></div>
+  </div>
+</section>
+
+<style>
+#contact{background:#140204;text-align:center}
+.ct{max-width:760px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:22px}
+.ct h2{font-family:'GS Triomf',Georgia,serif;font-weight:400;font-size:clamp(52px,8vw,104px);line-height:.95}
+.ct h2 em{color:var(--a1);font-style:normal}
+.ct p{font-size:19px;opacity:.88;max-width:34em}
+.ct .email{font-weight:600;font-size:clamp(24px,3vw,34px);color:var(--ink);text-decoration-color:var(--a1);text-underline-offset:6px}
+.foot{margin-top:64px;padding-top:24px;border-top:1px solid rgba(255,243,214,.16);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;opacity:.7;max-width:1180px;margin-inline:auto}
+</style>
+<section class="band" id="contact" data-spot="#FF5FA8" aria-labelledby="ctTitle">
+  <div class="ct">
+    <h2 id="ctTitle">Let&#8217;s <em>talk.</em></h2>
+    <p>I&#8217;m looking for product marketing roles in New York tech starting in 2027, especially ones where launches and events are part of the job. If you&#8217;re building something people love, I&#8217;d love to hear about it.</p>
+    <a class="email" href="mailto:paige@simpsoncrew.com">paige@simpsoncrew.com</a>
+    <div class="dl" style="justify-content:center">
+      <a class="btn" href="https://www.linkedin.com/in/paigeasimpson" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="files/Paige-Simpson-Resume-Product-Marketing.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+    </div>
+  </div>
+  <div class="foot"><span>Have fun. Work hard. Be nice.</span><span>&#169; 2026 Paige Simpson. Designed and built with Claude.</span></div>
+</section>
+
+<canvas id="spots" aria-hidden="true"></canvas>
+<div class="flash" id="flash" aria-hidden="true"></div>
+<div class="veil" id="veil" aria-hidden="true"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = id => document.getElementById(id);
+const C = { bg: '#2A0610', ink: '#FFF3D6', a1: '#FF5FA8', a2: '#B7B9FF', a3: '#FFC46B' };
+const BALL_Y = 0.9;
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+
+/* scene */
+const gl = $('gl'), stage = gl.parentElement;
+const renderer = new THREE.WebGLRenderer({ canvas: gl, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(30, 1, 0.01, 60);
+
+function envFor(r){
+  const pm = new THREE.PMREMGenerator(r);
+  const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 512;
+  const x = cv.getContext('2d');
+  const g = x.createLinearGradient(0, 0, 0, 512);
+  g.addColorStop(0, '#1c1517'); g.addColorStop(.5, '#5c4a52'); g.addColorStop(1, '#151012');
+  x.fillStyle = g; x.fillRect(0, 0, 1024, 512);
+  let s = 3; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const cols = ['#ffffff', '#ffffff', '#fff3d6', C.a1, C.a2, C.a3];
+  for (let i = 0; i < 44; i++) {
+    const px = rnd() * 1024, py = 120 + rnd() * 260, w = 10 + rnd() * 40, h = 6 + rnd() * 18;
+    x.fillStyle = cols[i % cols.length]; x.globalAlpha = .6 + rnd() * .4;
+    x.fillRect(px, py, w, h);
+  }
+  x.globalAlpha = 1; x.fillStyle = '#ffffff'; x.fillRect(180, 60, 90, 50);
+  const t = new THREE.CanvasTexture(cv);
+  t.mapping = THREE.EquirectangularReflectionMapping; t.encoding = THREE.sRGBEncoding;
+  return pm.fromEquirectangular(t).texture;
+}
+
+function makeBall(env){
+  const R = 1, tile = 0.066, rings = [];
+  for (let lat = -Math.PI / 2 + tile / 2; lat < Math.PI / 2; lat += tile) rings.push([lat, Math.max(1, Math.round(2 * Math.PI * Math.cos(lat) / tile))]);
+  const count = rings.reduce((s, r) => s + r[1], 0);
+  const mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(tile * .88, tile * .88, .012),
+    new THREE.MeshStandardMaterial({ metalness: 1, roughness: .06, envMap: env, envMapIntensity: 1.3 }), count);
+  const o = new THREE.Object3D(), col = new THREE.Color();
+  let k = 0, seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  rings.forEach(([lat, n], ri) => {
+    for (let j = 0; j < n; j++) {
+      const lon = (j + (ri % 2) * .5) / n * Math.PI * 2;
+      o.position.set(Math.cos(lat) * Math.cos(lon), Math.sin(lat), Math.cos(lat) * Math.sin(lon));
+      o.lookAt(o.position.clone().multiplyScalar(2));
+      o.rotateZ((rnd() - .5) * .08); o.rotateX((rnd() - .5) * .06);
+      o.updateMatrix(); mesh.setMatrixAt(k, o.matrix);
+      const g = .72 + rnd() * .28; mesh.setColorAt(k, col.setRGB(g, g, g)); k++;
+    }
+  });
+  const grp = new THREE.Group();
+  grp.add(new THREE.Mesh(new THREE.SphereGeometry(R * .985, 48, 48), new THREE.MeshBasicMaterial({ color: 0x0a0a0a })), mesh);
+  return grp;
+}
+function addLights(s){
+  [[C.a1, 3, 2, 3], [C.a2, -3, -1, 2.5], [C.a3, 0, 3, 2]].forEach(([c, x, y, z]) => {
+    const l = new THREE.PointLight(new THREE.Color(c), 0.6, 12); l.position.set(x, y + BALL_Y, z); s.add(l);
+  });
+}
+
+const ball = makeBall(envFor(renderer));
+ball.position.y = BALL_Y; ball.rotation.z = .12;
+scene.add(ball);
+const thread = new THREE.Mesh(new THREE.CylinderGeometry(.007, .007, 8, 6), new THREE.MeshBasicMaterial({ color: C.ink }));
+thread.position.y = BALL_Y + 1 + 4; scene.add(thread);
+addLights(scene);
+
+/* mini ball for the menu */
+const miniR = new THREE.WebGLRenderer({ canvas: $('miniGl'), antialias: true, alpha: true });
+miniR.outputEncoding = THREE.sRGBEncoding; miniR.toneMapping = THREE.ACESFilmicToneMapping; miniR.toneMappingExposure = 1.2;
+miniR.setSize(128, 128, false);
+const miniScene = new THREE.Scene();
+const miniBall = makeBall(envFor(miniR));
+miniBall.rotation.z = .12; miniScene.add(miniBall);
+addLights(miniScene); miniScene.children.forEach(l => { if (l.isLight) l.position.y -= BALL_Y; });
+const miniCam = new THREE.PerspectiveCamera(30, 1, .1, 20); miniCam.position.set(0, 0, 4.1);
+
+function resize(){
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+  const d = Math.min(devicePixelRatio, 2);
+  sc.width = innerWidth * d; sc.height = innerHeight * d; sx.setTransform(d, 0, 0, d, 0, 0);
+}
+
+/* light spots */
+const sc = $('spots'), sx = sc.getContext('2d');
+let seed2 = 11; const r2 = () => (seed2 = (seed2 * 16807) % 2147483647) / 2147483647;
+const spots = Array.from({ length: 90 }, () => ({ th: r2() * Math.PI * 2, ph: r2(), r: 3 + r2() * 7, c: [C.ink, C.ink, C.a1, C.a2, C.a3][Math.floor(r2() * 5)] }));
+let spotTint = null, spotAlpha = 1;
+function drawSpots(cx){
+  const W = innerWidth, H = innerHeight;
+  sx.clearRect(0, 0, W, H);
+  if (spotAlpha < .01) return;
+  sx.globalCompositeOperation = 'lighter';
+  for (const p of spots) {
+    const a = p.th + spotPhase, f = Math.cos(a);
+    if (f < .05) continue;
+    const x = cx + Math.sin(a) * W * .62, y = H * (.04 + p.ph * .95), r = p.r * (.6 + f * .7);
+    const c = spotTint && p.c !== C.ink ? spotTint : p.c;
+    const g = sx.createRadialGradient(x, y, 0, x, y, r * 2.4);
+    g.addColorStop(0, c); g.addColorStop(.35, c); g.addColorStop(1, 'transparent');
+    sx.globalAlpha = Math.min(1, f * 1.3) * .75 * spotAlpha;
+    sx.fillStyle = g; sx.beginPath(); sx.ellipse(x, y, r * 2.4 * (.5 + f * .5), r * 2.4, 0, 0, Math.PI * 2); sx.fill();
+  }
+  sx.globalAlpha = 1;
+}
+
+/* scroll dive */
+const dive = $('dive'), idEl = $('id'), cue = $('cue'), tileEl = $('tile'), mini = $('mini');
+function progress(){
+  const r = dive.getBoundingClientRect();
+  return Math.min(1, Math.max(0, -r.top / (dive.offsetHeight - innerHeight)));
+}
+
+/* interactions */
+let rot = 0, spin = 0, tilt = 0, tiltT = 0, spotPhase = 0, miniRot = 0;
+const flash = $('flash');
+function pop(){
+  spin = .09;
+  if (!reduce) { flash.classList.remove('on'); void flash.offsetWidth; flash.classList.add('on'); }
+  if (reduce) frame(performance.now());
+}
+gl.addEventListener('click', pop);
+gl.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pop(); } });
+addEventListener('pointermove', e => { tiltT = (e.clientY / innerHeight - .5) * .25; });
+
+const btn = $('miniBtn'), menu = $('menu');
+btn.addEventListener('click', () => {
+  const open = !menu.classList.contains('open');
+  menu.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open));
+  btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  spin = .06;
+});
+menu.addEventListener('click', e => { if (e.target.tagName === 'A') { menu.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Open menu'); } });
+
+/* section buttons: dive through the ball first, then land on the section */
+function glide(to, ms){
+  return new Promise(done => {
+    const from = scrollY, t0 = performance.now();
+    const step = now => {
+      const k = Math.min(1, (now - t0) / ms);
+      window.scrollTo({ top: from + (to - from) * ease(k), behavior: 'instant' });
+      k < 1 ? requestAnimationFrame(step) : done();
+    };
+    requestAnimationFrame(step);
+  });
+}
+let gliding = false;
+document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', async e => {
+  e.preventDefault();
+  const target = document.querySelector(a.getAttribute('href'));
+  if (!target || gliding) return;
+  if (reduce) { target.scrollIntoView(); return; }
+  gliding = true;
+  const diveEnd = dive.offsetTop + dive.offsetHeight - innerHeight;
+  if (scrollY < diveEnd - 2) await glide(diveEnd, 2000);
+  /* the mirror tile now fills the screen: cut to the section and let it fade in */
+  const veil = document.getElementById('veil');
+  veil.classList.remove('out'); void veil.offsetWidth; veil.classList.add('out');
+  window.scrollTo({ top: target.getBoundingClientRect().top + scrollY, behavior: 'instant' });
+  gliding = false;
+  history.replaceState(null, '', a.getAttribute('href'));
+}));
+
+/* project cards open a detail panel */
+document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => {
+  const d = document.getElementById(b.dataset.open);
+  if (d && d.showModal) d.showModal();
+}));
+document.querySelectorAll('dialog.pd').forEach(d => {
+  d.querySelector('[data-close]').addEventListener('click', () => d.close());
+  d.addEventListener('click', e => { if (e.target === d) d.close(); });
+});
+const car = document.getElementById('car');
+if (car) {
+  const step = dir => car.scrollBy({ left: dir * (car.firstElementChild.offsetWidth + 14), behavior: reduce ? 'auto' : 'smooth' });
+  document.querySelectorAll('.carnav button').forEach(b => b.addEventListener('click', () => step(+b.dataset.dir)));
+  car.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+}
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) spotTint = e.target.dataset.spot; }), { rootMargin: '-45% 0px -45% 0px' });
+document.querySelectorAll('[data-spot]').forEach(s => io.observe(s));
+
+let last = performance.now();
+const camPos = new THREE.Vector3(), look = new THREE.Vector3(), proj = new THREE.Vector3();
+function frame(t){
+  const dt = Math.min(.05, (t - last) / 1000); last = t;
+  const p = progress(), e = ease(p);
+  if (!reduce) { rot += dt * .187 * (1 - e * .95) + spin; spin *= .96; }
+  tilt += (tiltT - tilt) * .05;
+
+  const inHero = p < 1;
+  if (inHero) {
+    camPos.set(0, lerp(0, BALL_Y, e), lerp(9, 1.32, e));
+    look.set(0, lerp(0, BALL_Y, e), 0);
+    camera.position.copy(camPos); camera.lookAt(look);
+    ball.rotation.y = rot; ball.rotation.x = tilt * (1 - e);
+    renderer.render(scene, camera);
+    idEl.style.opacity = String(Math.max(0, 1 - p * 3.2));
+    idEl.style.transform = `translateY(${p * 80}px)`;
+    cue.style.opacity = String(Math.max(0, .8 - p * 6));
+    tileEl.style.opacity = String(Math.min(1, Math.max(0, (p - .62) / .3)));
+  }
+  /* opening scene: calmer spots; below it: the original, slower drift */
+  spotPhase = rot * (p >= .97 ? 2 : 1.7);
+  mini.classList.toggle('show', p > .97);
+  spotTint = p < .97 ? null : spotTint;
+
+  let cx;
+  if (p < .97) {
+    proj.set(0, BALL_Y, 0).project(camera);
+    cx = (proj.x + 1) / 2 * innerWidth;
+    spotAlpha = 1 - Math.min(1, p * 1.6);
+  } else {
+    const b = btn.getBoundingClientRect(); cx = b.left + b.width / 2;
+    spotAlpha = .28;
+    if (!reduce) miniRot += dt * .5 + spin; miniBall.rotation.y = miniRot; miniR.render(miniScene, miniCam);
+  }
+  drawSpots(cx);
+  if (!reduce) requestAnimationFrame(frame);
+}
+const ro = new ResizeObserver(() => { resize(); if (reduce) frame(performance.now()); });
+ro.observe(stage);
+resize();
+if (reduce) addEventListener('scroll', () => frame(performance.now()), { passive: true });
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
