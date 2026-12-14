@@ -175,6 +175,8 @@ a{color:inherit}
 .card .tx{padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
 .card h3{font-family:'GS Triomf',Georgia,serif;font-weight:400;font-size:clamp(24px,2.3vw,30px);line-height:1.08;text-wrap:balance}
 .card p{font-size:16px;opacity:.86}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;border:1px solid rgba(255,243,214,.25);border-radius:999px;padding:3px 10px;white-space:nowrap;opacity:1}
 .card .more{margin-top:auto;padding-top:6px;font-size:14px;font-weight:600;color:var(--a1)}
 .also{max-width:1180px;margin:32px auto 0;opacity:.85}
 .also b{color:var(--a3);font-weight:600}
@@ -248,19 +250,19 @@ dialog.pd::backdrop{background:rgba(10,2,4,.75);backdrop-filter:blur(4px)}
   <div class="grid">
     <button class="card" type="button" data-open="pd0" aria-haspopup="dialog">
       <img src="img/p-n8n.jpg" alt="Diagram of the RSVP workflow" loading="lazy">
-      <span class="tx"><h3>AI-personalized event RSVPs with n8n and Claude</h3><p>Automated guest confirmations that include a personal welcome written around each attendee&#8217;s goals.</p><span class="more">See how I built it &#8594;</span></span>
+      <span class="tx"><h3>AI-personalized event RSVPs with n8n and Claude</h3><p>Automated guest confirmations that include a personal welcome written around each attendee&#8217;s goals.</p><span class="chips"><span>n8n</span><span>Claude</span><span>Google Forms</span><span>Google Sheets</span><span>Gmail</span><span>Docker</span></span><span class="more">See how I built it &#8594;</span></span>
     </button>
     <button class="card" type="button" data-open="pd1" aria-haspopup="dialog">
       <img src="img/p-qwen.jpg" alt="Chart of accuracy before and after training" loading="lazy">
-      <span class="tx"><h3>Fine-tuning Qwen3 for customer support routing</h3><p>Trained an open-source model to sort banking support requests, raising accuracy from 30% to 86%.</p><span class="more">See how I built it &#8594;</span></span>
+      <span class="tx"><h3>Fine-tuning Qwen3 for customer support routing</h3><p>Trained an open-source model to sort banking support requests, raising accuracy from 30% to 86%.</p><span class="chips"><span>Qwen3</span><span>Unsloth</span><span>Google Colab</span><span>LM Studio</span></span><span class="more">See how I built it &#8594;</span></span>
     </button>
     <button class="card" type="button" data-open="pd2" aria-haspopup="dialog">
       <img src="img/ad-5-ad.jpg" alt="The final ad from the campaign" loading="lazy">
-      <span class="tx"><h3>An AI ad campaign from a single product photo</h3><p>Produced a studio mockup, a lifestyle scene, and a final ad using AI image tools.</p><span class="more">See how I built it &#8594;</span></span>
+      <span class="tx"><h3>An AI ad campaign from a single product photo</h3><p>Produced a studio mockup, a lifestyle scene, and a final ad using AI image tools.</p><span class="chips"><span>Gemini</span></span><span class="more">See how I built it &#8594;</span></span>
     </button>
     <button class="card" type="button" data-open="pd3" aria-haspopup="dialog">
       <img src="img/p-site.jpg" alt="The opening scene of this website" loading="lazy">
-      <span class="tx"><h3>This website, built with Claude and Three.js</h3><p>Designed and built a custom portfolio with a real-time 3D mirrorball, from mood board to launch.</p><span class="more">See how I built it &#8594;</span></span>
+      <span class="tx"><h3>This website, built with Claude and Three.js</h3><p>Designed and built a custom portfolio with a real-time 3D mirrorball, from mood board to launch.</p><span class="chips"><span>Claude</span><span>Three.js</span><span>GitHub Pages</span></span><span class="more">See how I built it &#8594;</span></span>
     </button>
   </div>
   <p class="also"><b>Also built:</b> a daily planner app shipped from a written product spec, a quarterly goals tracker, and a second brain that connects my notes in Google Drive to Claude. <a class="alsolink" href="ai-in-marketing.html">See every assignment from my AI in Marketing course &#8594;</a></p>
