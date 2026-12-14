@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI in Marketing coursework | Paige Simpson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the same party, the quieter room where the work is laid out
+   IDEA: a printed program for the semester, grouped by what each piece does for a marketer
+   PICTURE: type and color carry it; the four featured projects link back to the main page
+   COLOUR and TYPE: the site's garnet, cream, pink, lavender and gold; GS Triomf titles, Instrument Sans text
+   LAYOUT: one column of four groups, each a ruled list of assignments with tools beside them */
+@font-face{font-family:"GS Triomf";src:url(fonts/GSTriomf.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--bg:#2A0610;--ink:#FFF3D6;--a1:#FF5FA8;--a2:#B7B9FF;--a3:#FFC46B;--track:.05em;--track-sm:.085em}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Instrument Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--a3);outline-offset:3px}
+.grain{position:fixed;inset:-50%;z-index:40;pointer-events:none;opacity:.13;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(4) infinite}
+@keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-4%)}75%{transform:translate(-1%,3%)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<style>
+.top{max-width:1100px;margin:0 auto;padding:28px max(5vw,16px) 0;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,243,214,.35);text-decoration:none;font-weight:600;font-size:14px}
+.back:hover{border-color:var(--a1);color:var(--a1)}
+.mark{font-family:'GS Triomf',Georgia,serif;font-size:34px;line-height:1;letter-spacing:0}
+.mark span{color:var(--a1)}
+.hero{max-width:1100px;margin:0 auto;padding:clamp(48px,8vw,96px) max(5vw,16px) 24px}
+.hero h1{font-family:'GS Triomf',Georgia,serif;font-weight:400;font-size:clamp(44px,7vw,88px);line-height:.98;letter-spacing:var(--track)}
+.hero h1 em{font-style:normal;color:var(--a1)}
+.hero p{margin-top:20px;max-width:40em;font-size:19px;opacity:.9}
+.hero .meta{margin-top:14px;font-size:15px;font-weight:600;color:var(--a2)}
+</style>
+<header class="top">
+  <a class="back" href="index.html#projects">&#8592; Back to paigesimpson.com</a>
+  <span class="mark" aria-label="PS">P<span>S</span></span>
+</header>
+<section class="hero">
+  <h1>AI in Marketing, <em>the full semester</em></h1>
+  <p>Every assignment from my AI in Marketing course, grouped by what it does for a marketer: learn the tools, research the market, make the creative, and build the systems that do the work.</p>
+  <p class="meta">MBA 693R &#183; BYU Marriott School of Business &#183; Fall 2026 &#183; 18 assignments</p>
+</section>
+
+<style>
+.grp{max-width:1100px;margin:0 auto;padding:40px max(5vw,16px) 8px}
+.grp h2{font-family:'GS Triomf',Georgia,serif;font-weight:400;font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:var(--track)}
+.grp .lead{margin-top:8px;opacity:.8;max-width:40em}
+.list{margin-top:20px;border-bottom:1px solid rgba(255,243,214,.16)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,.9fr);gap:12px 32px;padding:20px 0;border-top:1px solid rgba(255,243,214,.16);align-items:start}
+.row h3{font-family:'GS Triomf',Georgia,serif;font-weight:400;font-size:22px;line-height:1.14;letter-spacing:var(--track-sm)}
+.row p{font-size:16px;opacity:.9}
+.tools{display:flex;flex-wrap:wrap;gap:6px}
+.tools span{font-size:13px;border:1px solid rgba(255,243,214,.25);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.feat{display:inline-flex;margin-top:8px;font-size:14px;font-weight:600;color:var(--a1);text-decoration:none}
+.feat:hover{text-decoration:underline}
+.row.star h3::after{content:"Featured";display:inline-block;margin-left:10px;vertical-align:middle;font-family:'Instrument Sans',sans-serif;font-size:11px;font-weight:600;letter-spacing:0;color:#2A0610;background:var(--a3);border-radius:999px;padding:2px 8px}
+@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr);gap:8px}}
+</style>
+
+<section class="grp" aria-labelledby="g1">
+  <h2 id="g1">Learning the tools</h2>
+  <p class="lead">The foundations: how generative AI works and how to prompt it well.</p>
+  <div class="list">
+    <div class="row"><h3>Advanced GenAI Concepts</h3><p>Completed EY&#8217;s Advanced GenAI Concepts lesson and final quiz through the EYARC Experience course.</p><div class="tools"><span>EYARC</span></div></div>
+    <div class="row"><h3>Prompt Engineering 2</h3><p>Completed EY&#8217;s second prompt engineering lesson and final quiz.</p><div class="tools"><span>EYARC</span></div></div>
+    <div class="row"><h3>Chain-of-thought prompt self-interview</h3><p>Used a structured chain-of-thought prompt to have AI interview me, refined the prompt, and turned the interview into a written report.</p><div class="tools"><span>Chain-of-thought prompting</span><span>Google Docs</span></div></div>
+    <div class="row"><h3>Prompting with personalization</h3><p>Tested how personal settings change ChatGPT&#8217;s answers, comparing different prompting approaches on the same question.</p><div class="tools"><span>ChatGPT</span></div></div>
+  </div>
+</section>
+
+<section class="grp" aria-labelledby="g2">
+  <h2 id="g2">Researching the market</h2>
+  <p class="lead">Using AI to do the research a strategy needs, with sources I chose.</p>
+  <div class="list">
+    <div class="row"><h3>Competitive landscape report</h3><p>Ran a 4 Cs analysis (company, customers, competitors, context) on a company&#8217;s public strategy, using a different specialized AI tool for each C.</p><div class="tools"><span>AI research tools</span><span>4 Cs</span></div></div>
+    <div class="row"><h3>Segment, target, position report</h3><p>Segmented the US beauty market, chose a target, and positioned Beauty Pie to win the beauty buyer who wants proof, not prestige markup.</p><div class="tools"><span>AI-assisted research</span><span>STP</span></div></div>
+    <div class="row"><h3>Sourced research with Gemini Notebook</h3><p>Built a full lesson plan in Gemini Notebook, having it research the reference sites I selected and organize them for a specific audience.</p><div class="tools"><span>Gemini Notebook</span></div></div>
+  </div>
+</section>
+
+<section class="grp" aria-labelledby="g3">
+  <h2 id="g3">Making the creative</h2>
+  <p class="lead">Brands, images, and video, directed by me and produced with AI.</p>
+  <div class="list">
+    <div class="row"><h3>Product app launch</h3><p>Created a new brand and app-based service and launched it with AI, from idea validation through brand images and a website.</p><div class="tools"><span>Idea validation</span><span>Image generation</span><span>AI website builder</span></div></div>
+    <div class="row star"><h3>Images for an ad campaign</h3><p>Turned one product photo into a studio mockup, a lifestyle scene with a person, and a minimalist ad.</p><div><div class="tools"><span>Gemini</span></div><a class="feat" href="index.html#projects">See the full campaign &#8594;</a></div></div>
+    <div class="row"><h3>AI videos</h3><p>Made three videos: a wide-format piece extended past 15 seconds, a vertical social ad with a person and product, and faceless marketing spots, including one for ASICS.</p><div class="tools"><span>AI video tools</span></div></div>
+  </div>
+</section>
+
+<section class="grp" aria-labelledby="g4">
+  <h2 id="g4">Building the systems</h2>
+  <p class="lead">Models, automations, apps, and assistants that do real work.</p>
+  <div class="list">
+    <div class="row star"><h3>Training a small language model</h3><p>Fine-tuned Qwen3 to route banking support questions, raising accuracy from 30.4% to 86.3% on messages it had never seen.</p><div><div class="tools"><span>Qwen3</span><span>Unsloth</span><span>Google Colab</span><span>LM Studio</span></div><a class="feat" href="index.html#projects">See how I built it &#8594;</a></div></div>
+    <div class="row star"><h3>n8n automation</h3><p>An RSVP workflow where Claude writes each event guest a welcome built around their own goal for the day.</p><div><div class="tools"><span>n8n</span><span>Claude</span><span>Google Forms</span><span>Gmail</span></div><a class="feat" href="index.html#projects">See how I built it &#8594;</a></div></div>
+    <div class="row"><h3>Self-hosted n8n in Docker</h3><p>Ran my own n8n instance in Docker on my laptop and moved the RSVP workflow onto it.</p><div class="tools"><span>Docker</span><span>n8n</span></div></div>
+    <div class="row"><h3>Vibe-coded planner app</h3><p>Wrote a product spec, then vibe-coded a planner that keeps work, school, and personal schedules side by side, shipped through GitHub and Vercel.</p><div><div class="tools"><span>Claude</span><span>GitHub</span><span>Vercel</span></div><a class="feat" href="https://daily-dos-three.vercel.app/" target="_blank" rel="noopener">Open the live app &#8594;</a></div></div>
+    <div class="row"><h3>Vibe Coding</h3><p>Completed EY&#8217;s vibe coding lesson and final quiz.</p><div class="tools"><span>EYARC</span></div></div>
+    <div class="row"><h3>Custom Claude skill</h3><p>Built and demonstrated a custom Claude skill that teaches Claude my background, so it writes intros and bios the way I would.</p><div class="tools"><span>Claude Cowork</span><span>Claude Skills</span></div></div>
+    <div class="row"><h3>Second brain</h3><p>Connected my Google Drive notes to Claude&#8217;s memory and skills, so I can ask a question instead of digging through folders.</p><div class="tools"><span>Claude</span><span>Google Drive</span></div></div>
+    <div class="row"><h3>Personal AI assistant testing</h3><p>Put two new personal AI agents, Instinct and Muse, on the same real-world problem and compared how each handled it.</p><div class="tools"><span>Instinct</span><span>Muse</span></div></div>
+  </div>
+</section>
+
+<style>
+.end{max-width:1100px;margin:0 auto;padding:56px max(5vw,16px) 64px}
+.end p{max-width:40em;font-size:18px}
+.end .btn{display:inline-flex;align-items:center;margin-top:20px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600}
+.end .btn:hover{background:var(--a1)}
+.foot{max-width:1100px;margin:0 auto;padding:24px max(5vw,16px) 40px;border-top:1px solid rgba(255,243,214,.16);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;opacity:.7}
+</style>
+<section class="end">
+  <p>The final piece of the course is the one you&#8217;re on: this website, designed and built with Claude and Three.js.</p>
+  <a class="btn" href="index.html">Back to the mirrorball</a>
+</section>
+<div class="foot"><span>Have fun. Work hard. Be nice.</span><span>&#169; 2026 Paige Simpson</span></div>
+</body>
+</html>
